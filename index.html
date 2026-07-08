@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hanif ❤️ Aprilia</title>
+<title>Surat Untukmu ❤️</title>
+
 <style>
 body{
 margin:0;
@@ -12,17 +12,86 @@ display:flex;
 justify-content:center;
 align-items:center;
 height:100vh;
-background:linear-gradient(135deg,#ffb6d9,#ffd6e7);
+background:#ffe4ec;
 font-family:Arial,sans-serif;
+overflow:hidden;
 }
-h1{
-color:white;
-font-size:42px;
-text-shadow:0 0 10px hotpink;
+
+.envelope{
+width:220px;
+height:140px;
+background:#ff5c8a;
+position:relative;
+cursor:pointer;
+transition:.5s;
+}
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:110px solid transparent;
+border-right:110px solid transparent;
+border-top:70px solid #ff8fb3;
+transform-origin:top;
+transition:.8s;
+}
+
+.letter{
+position:absolute;
+left:10px;
+top:10px;
+width:200px;
+height:120px;
+background:white;
+padding:10px;
+box-sizing:border-box;
+transform:translateY(20px);
+transition:.8s;
+text-align:center;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .letter{
+transform:translateY(-120px);
+}
+
+h2{
+color:#ff4d7a;
+}
+
+p{
+font-size:16px;
 }
 </style>
 </head>
+
 <body>
-<h1>Hanif ❤️ Aprilia</h1>
+
+<div class="envelope" onclick="openLetter(this)">
+<div class="flap"></div>
+
+<div class="letter">
+<h2>❤️ Untuk Aprilia ❤️</h2>
+
+<p>
+Terima kasih sudah hadir dalam hidupku.<br><br>
+Semoga kita selalu bersama dan bahagia selamanya. 💕
+</p>
+
+</div>
+</div>
+
+<script>
+function openLetter(el){
+el.classList.toggle("open");
+}
+</script>
+
 </body>
 </html>
